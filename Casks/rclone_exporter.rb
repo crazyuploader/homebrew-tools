@@ -4,21 +4,21 @@ cask "rclone_exporter" do
 
   on_macos do
     on_arm do
-      sha256 "17f64c9a407abef60e6f88bf04ede8107ea0891d47994ae454cf4d569d423460"
+      sha256 "8d67ec4784e9cfbf7dfbec602c9403baf744f0c0a6f1068b54ada7254d6c69cc"
       url "https://github.com/crazyuploader/rclone_exporter/releases/download/v#{version}/rclone_exporter_Darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "4c8d59a1b7a039fbffcac1c63598c23e18173e4184d5622ee48f4e101abc76f3"
+      sha256 "dd6ab7aae6777cf36f62dea8ae53f0c770023c8922c080678491acd61bfaaa9c"
       url "https://github.com/crazyuploader/rclone_exporter/releases/download/v#{version}/rclone_exporter_Darwin_x86_64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "ab25a2101ab7c249eae092791d721c0989426a8dfee9ffab44be4827c7833fdd"
+      sha256 "173ca63c178d68e5eee3db32ed731b003139126864a0275dfd063fbb93e16e0a"
       url "https://github.com/crazyuploader/rclone_exporter/releases/download/v#{version}/rclone_exporter_Linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "e6ee3f82c77fc0c1401738dcf6ee17ea709ef12c59cb4dceddbd84d5d19db6f3"
+      sha256 "f6744e02300ba15fcd5a3ddde8d40d14000e49dbe0f2b1cd1caf2d9cf71f4ea8"
       url "https://github.com/crazyuploader/rclone_exporter/releases/download/v#{version}/rclone_exporter_Linux_x86_64.tar.gz"
     end
   end
@@ -33,9 +33,9 @@ cask "rclone_exporter" do
 
   binary "rclone_exporter"
 
-  postflight_steps do
-    on_macos do
-      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "rclone_exporter"], chdir: "."
+  postflight do
+    if OS.mac?
+      system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/rclone_exporter"]
     end
   end
 
