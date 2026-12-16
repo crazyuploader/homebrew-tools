@@ -4,10 +4,23 @@ on:
   push:
     branches:
       - main
+    # Cask pushes are checked after "Auto-fix Homebrew Style" rewrites them,
+    # via workflow_run below. Testing the raw release commit always failed on
+    # the generated `postflight` block that the auto-fix replaces.
+    paths-ignore:
+      - "Casks/**"
   pull_request:
+  workflow_run:
+    workflows:
+      - Auto-fix Homebrew Style
+    types:
+      - completed
+    branches:
+      - main
 
 jobs:
   test-bot:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     strategy:
       fail-fast: false
       matrix:
