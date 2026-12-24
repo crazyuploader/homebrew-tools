@@ -27,14 +27,16 @@ jobs:
         run: python3 scripts/fix_postflight.py Casks/*.rb
 
       - name: Auto-fix style issues
+        # Pass only the casks: given the tap name, brew also "fixes" README.md
+        # and fills it with junk comments.
         run: |
-          brew style --fix --cask crazyuploader/tools || true
+          brew style --fix Casks/*.rb || true
 
       - name: Commit fixes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add Casks
           if ! git diff --cached --quiet; then
             git commit -m "style: auto-fix Homebrew cask formatting"
             git push
