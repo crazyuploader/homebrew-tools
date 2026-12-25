@@ -9,6 +9,7 @@ Homebrew tap for crazyuploader's CLI tools.
 - **[tracerate](https://github.com/crazyuploader/tracerate)** - No-nonsense CLI internet speed tester
 - **[vmstats](https://github.com/crazyuploader/vmstats)** - View Virtual Machine Statistics in real time
 - **[watchdog](https://github.com/crazyuploader/watchdog)** - Lightweight monitoring framework for services with Apprise notifications
+- **[watchtidy](https://github.com/crazyuploader/watchtidy)** - Find the shows you never watched in your Trakt, SIMKL and MDBList history
 
 ## Adding the tap
 
